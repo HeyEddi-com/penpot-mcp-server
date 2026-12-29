@@ -12,6 +12,7 @@ services:
     environment:
       # Penpot API configuration
       - PENPOT_API_URL=${PENPOT_API_URL:-https://design.penpot.app}
+      - PENPOT_TOOL_MODE=${PENPOT_TOOL_MODE:-search}
       - PENPOT_ACCESS_TOKEN=${PENPOT_ACCESS_TOKEN}
 
       # Transport mode (stdio or http)
@@ -73,6 +74,7 @@ services:
 
     environment:
       - PENPOT_API_URL=${PENPOT_API_URL:-https://design.penpot.app}
+      - PENPOT_TOOL_MODE=${PENPOT_TOOL_MODE:-search}
       - PENPOT_ACCESS_TOKEN=${PENPOT_ACCESS_TOKEN}
 
     command: npm test
