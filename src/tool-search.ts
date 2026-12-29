@@ -147,12 +147,20 @@ function findTool(tools: ToolSet, name: string): ToolDefinition {
   throw new Error(`Unknown tool "${name}".${close.length ? ` Close: ${close.join(', ')}` : ''}`);
 }
 
+function check(tool: ToolDefinition, input: unknown): void {
+  const found = problems(tool.inputSchema as Schema, input, '');
+  if (found.length) {
+    throw new Error(`Invalid arguments: ${found.join('; ')}`);
+  }
+}
+
 /** A wrong name or input is for the model to read and correct. */
 function reportErrors(tool: ToolDefinition): ToolDefinition {
   return {
     ...tool,
     handler: async (args) => {
       try {
+        check(tool, args ?? {});
         return await tool.handler(args);
       } catch (error) {
         const message = error instanceof Error ? error.message : String(error);
@@ -178,10 +186,7 @@ export function discoveryTools(tools: ToolSet): ToolSet {
         throw new Error(`Run "${args.name}" with ${runWith(args.name)}.`);
       }
       const input = args.arguments ?? {};
-      const found = problems(tool.inputSchema as Schema, input, '');
-      if (found.length) {
-        throw new Error(`Invalid arguments: ${found.join('; ')}`);
-      }
+      check(tool, input);
       return tool.handler(input);
     },
   });

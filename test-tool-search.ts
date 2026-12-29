@@ -124,3 +124,17 @@ test('wrappers check inputs before running', async () => {
   assert.match(wrongType.body, /name must be a string/);
   assert.equal(calls.length, 0);
 });
+
+test('a discovery tool without its own inputs says which are missing', async () => {
+  const client = await connect('search');
+  for (const [name, missing] of [
+    ['describe_tool', 'name'],
+    ['call_read_tool', 'name'],
+    ['call_write_tool', 'name'],
+    ['search_tools', 'query'],
+  ]) {
+    const refused = await text(client, name, {});
+    assert.ok(refused.isError, name);
+    assert.equal(refused.body, `Invalid arguments: ${missing} is required`);
+  }
+});
