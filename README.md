@@ -2,6 +2,17 @@
 
 HeyEddi fork of [`@zcubekr/penpot-mcp-server`](https://github.com/zcube/penpot-mcp-server) (MIT).
 
+## Tool search (v1.4.0)
+
+Every tool definition a client loads costs tokens on each turn. By default the server now lists a short set and lets the client find the rest:
+
+- `search_tools`: find tools by what you want to do.
+- `describe_tool`: get the inputs of one tool.
+- `call_read_tool` and `call_write_tool`: run it. Allow reads and writes separately.
+- Listed directly: `list_teams`, `list_font_variants`, `add_color`, `add_typography`, `set_frame_layout`, `set_layout_item`, `export_shape`, `audit_board`, and every delete, restore and leave tool, so each has its own permission rule.
+
+Every tool still runs when called by its own name. To list all tools as before, set `PENPOT_TOOL_MODE=all`.
+
 ## HeyEddi additions (v1.3.0)
 
 On top of Flex/Grid nesting and `export_shape` / `audit_board`:
@@ -419,6 +430,7 @@ TRANSPORT=http HTTP_PORT=8080 node dist/index.js
 export PENPOT_ACCESS_TOKEN="your-access-token"
 
 # Optional
+export PENPOT_TOOL_MODE="search"                     # "all" lists every tool
 export PENPOT_API_URL="https://design.penpot.app"  # Default
 export HTTP_PORT="3000"                             # Default
 export HTTP_HOST="0.0.0.0"                          # Default
